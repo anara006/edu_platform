@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPlatform — Онлайн-образование</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f4f6fb; color: #222; }
+
+        header {
+            background: #2b3a67; color: #fff;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; position: sticky; top: 0;
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        .logo span { color: #6ee7b7; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; }
+        nav a:hover { color: #6ee7b7; }
+
+        .hero {
+            background: linear-gradient(135deg, #2b3a67, #4a5fa5);
+            color: #fff; text-align: center; padding: 90px 20px;
+        }
+        .hero h1 { font-size: 42px; margin-bottom: 15px; }
+        .hero p { font-size: 18px; margin-bottom: 30px; }
+        .btn {
+            background: #6ee7b7; color: #1b2437; padding: 12px 30px;
+            border-radius: 25px; text-decoration: none; font-weight: bold;
+        }
+        .btn:hover { background: #34d399; }
+
+        .courses { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .courses h2 { text-align: center; margin-bottom: 30px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .card {
+            background: #fff; border-radius: 12px; padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card .icon { font-size: 36px; margin-bottom: 10px; }
+        .card h3 { margin-bottom: 8px; }
+        .card p { color: #666; font-size: 14px; margin-bottom: 12px; }
+        .card .price { font-weight: bold; color: #2b3a67; }
+
+        .about { background: #fff; padding: 50px 20px; text-align: center; }
+        .about div { max-width: 700px; margin: 0 auto; }
+
+        footer {
+            background: #1b2437; color: #aaa;
+            text-align: center; padding: 20px; font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Edu<span>Platform</span></div>
+        <nav>
+            <a href="#courses">Курсы</a>
+            <a href="#about">О нас</a>
+            <a href="#footer">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Учитесь онлайн — в любое время</h1>
+        <p>Курсы программирования, дизайна и аналитики от практикующих экспертов</p>
+        <a href="#courses" class="btn">Выбрать курс</a>
+    </section>
+
+    <section class="courses" id="courses">
+        <h2>Популярные курсы</h2>
+        <div class="cards">
+            <div class="card">
+                <div class="icon">💻</div>
+                <h3>Основы HTML и CSS</h3>
+                <p>Создайте свои первые веб-страницы с нуля.</p>
+                <div class="price">Бесплатно</div>
+            </div>
+            <div class="card">
+                <div class="icon">🐍</div>
+                <h3>Python для начинающих</h3>
+                <p>Переменные, циклы, функции и первые проекты.</p>
+                <div class="price">4 990 ₽</div>
+            </div>
+            <div class="card">
+                <div class="icon">📊</div>
+                <h3>Анализ данных</h3>
+                <p>Excel, SQL и визуализация данных.</p>
+                <div class="price">6 990 ₽</div>
+            </div>
+            <div class="card">
+                <div class="icon">🎨</div>
+                <h3>Веб-дизайн</h3>
+                <p>Принципы композиции, типографика, Figma.</p>
+                <div class="price">5 490 ₽</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <div>
+            <h2>О платформе</h2>
+            <p>EduPlatform — электронная образовательная платформа,
+               объединяющая студентов и преподавателей. Учитесь в удобном
+               темпе, получайте сертификаты и поддержку наставников.</p>
+        </div>
+    </section>
+
+    <footer id="footer">
+        © 2026 EduPlatform | eduplatform@example.com
+    </footer>
+
+</body>
+</html>
