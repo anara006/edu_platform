@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход и регистрация — EduPlatform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f4f6fb; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+
+        .form-box {
+            background: #fff; padding: 40px; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,.1);
+            width: 100%; max-width: 400px;
+        }
+        .form-box h2 { text-align: center; margin-bottom: 20px; color: #2b3a67; }
+
+        /* Переключатель Вход/Регистрация */
+        .tabs { display: flex; margin-bottom: 25px; background: #eee; border-radius: 8px; overflow: hidden; }
+        .tabs button {
+            flex: 1; padding: 10px; border: none; background: none;
+            font-size: 15px; cursor: pointer; color: #666;
+        }
+        .tabs button.active { background: #2b3a67; color: #fff; }
+
+        label { display: block; margin: 15px 0 5px; font-size: 14px; color: #444; }
+        input {
+            width: 100%; padding: 10px; border: 1px solid #ccc;
+            border-radius: 8px; font-size: 15px;
+        }
+        input:focus { border-color: #2b3a67; outline: none; }
+
+        .submit-btn {
+            width: 100%; margin-top: 25px; padding: 12px;
+            background: #2b3a67; color: #fff; border: none;
+            border-radius: 8px; font-size: 16px; cursor: pointer;
+        }
+        .submit-btn:hover { background: #4a5fa5; }
+
+        .msg { text-align: center; margin-top: 15px; font-size: 14px; min-height: 20px; }
+        .msg.ok { color: #16a34a; }
+        .msg.error { color: #dc2626; }
+
+        .back { text-align: center; margin-top: 20px; }
+        .back a { color: #2b3a67; text-decoration: none; font-size: 14px; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="form-box">
+        <h2>EduPlatform</h2>
+
+        <div class="tabs">
+            <button id="tab-login" class="active" onclick="showForm('login')">Вход</button>
+            <button id="tab-register" onclick="showForm('register')">Регистрация</button>
+        </div>
+
+        <!-- Форма входа -->
+        <form id="form-login" onsubmit="return doLogin(event)">
+            <label>Email</label>
+            <input type="email" id="login-email" placeholder="example@mail.com" required>
+
+            <label>Пароль</label>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+
+            <button type="submit" class="submit-btn">Войти</button>
+        </form>
+
+        <!-- Форма регистрации -->
+        <form id="form-register" class="hidden" onsubmit="return doRegister(event)">
+            <label>Имя</label>
+            <input type="text" id="reg-name" placeholder="Иван" required>
+
+            <label>Email</label>
+            <input type="email" id="reg-email" placeholder="example@mail.com" required>
+
+            <label>Пароль (минимум 6 символов)</label>
+            <input type="password" id="reg-password" minlength="6" placeholder="••••••••" required>
+
+            <button type="submit" class="submit-btn">Зарегистрироваться</button>
+        </form>
+
+        <div class="msg" id="msg"></div>
+        <div class="back"><a href="index.html">← На главную</a></div>
+    </div>
+
+    <script>
+        // Переключение между формами
+        function showForm(type) {
+            document.getElementById('form-login').classList.toggle('hidden', type !== 'login');
+            document.getElementById('form-register').classList.toggle('hidden', type !== 'register');
+            document.getElementById('tab-login').classList.toggle('active', type === 'login');
+            document.getElementById('tab-register').classList.toggle('active', type === 'register');
+            document.getElementById('msg').textContent = '';
+        }
+
+        // Вход (демо)
+        function doLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            showMsg('Добро пожаловать, ' + email + '!', 'ok');
+            return false;
+        }
+
+        // Регистрация (демо)
+        function doRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value;
+            showMsg('Регистрация успешна! Привет, ' + name + ' 👋', 'ok');
+            return false;
+        }
+
+        function showMsg(text, type) {
+            const msg = document.getElementById('msg');
+            msg.textContent = text;
+            msg.className = 'msg ' + type;
+        }
+    </script>
+
+</body>
+</html>
