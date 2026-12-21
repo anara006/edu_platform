@@ -63,7 +63,26 @@
         }
         .t-card h3 { margin-bottom: 5px; }
         .t-card .spec { color: #666; font-size: 14px; margin-bottom: 10px; }
-        .t-card .exp { color: #2b3a67; font-size: 13px; font-weight: bold; }
+        .t-c        /* Отзывы */
+        .reviews { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .reviews h2 { text-align: center; margin-bottom: 30px; }
+        .r-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .r-card {
+            background: #fff; border-radius: 12px; padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+        .r-head { display: flex; align-items: center; margin-bottom: 15px; }
+        .r-avatar {
+            width: 50px; height: 50px; border-radius: 50%;
+            background: #6ee7b7; color: #1b2437; font-weight: bold;
+            display: flex; justify-content: center; align-items: center;
+            margin-right: 15px; font-size: 18px;
+        }
+        .r-name { font-weight: bold; }
+        .r-course { color: #888; font-size: 13px; }
+        .stars { color: #f59e0b; margin-bottom: 10px; }
+        .r-text { color: #444; font-size: 14px; line-height: 1.5; }ard .exp { color: #2b3a67; font-size: 13px; font-weight: bold; }
+        
         footer {
             background: #1b2437; color: #aaa;
             text-align: center; padding: 20px; font-size: 14px;
@@ -155,6 +174,44 @@
             </div>
         </div>
     </section>     
+        <section class="reviews" id="reviews">
+        <h2>Отзывы наших студентов</h2>
+        <div class="r-cards">
+            <div class="r-card">
+                <div class="r-head">
+                    <div class="r-avatar">НТ</div>
+                    <div>
+                        <div class="r-name">Нурсултан Токтосунов</div>
+                        <div class="r-course">Курс: Python для начинающих</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="r-text">Отличный курс! Объясняется всё просто и понятно, даже если никогда не программировал. За 2 месяца написал свой первый проект.</p>
+            </div>
+            <div class="r-card">
+                <div class="r-head">
+                    <div class="r-avatar">МА</div>
+                    <div>
+                        <div class="r-name">Мадина Асанова</div>
+                        <div class="r-course">Курс: Анализ данных</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★★</div>
+                <p class="r-text">Преподаватели всегда на связи и помогают с заданиями. После курса устроилась аналитиком в банк. Рекомендую!</p>
+            </div>
+            <div class="r-card">
+                <div class="r-head">
+                    <div class="r-avatar">ЭБ</div>
+                    <div>
+                        <div class="r-name">Эльдана Бекова</div>
+                        <div class="r-course">Курс: Веб-дизайн</div>
+                    </div>
+                </div>
+                <div class="stars">★★★★☆</div>
+                <p class="r-text">Очень понравилась практика в Figma. Собрала портфолио из 5 работ и уже взяла первого клиента. Спасибо команде платформы!</p>
+            </div>
+        </div>
+    </section>
     <footer id="footer">
         © 2026 EduPlatform | eduplatform@example.com
     </footer>
