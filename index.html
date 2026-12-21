@@ -58,6 +58,7 @@
         <div class="logo">Edu<span>Platform</span></div>
         <nav>
             <a href="#courses">Курсы</a>
+            <a href="#teachers">Преподаватели</a>
             <a href="#about">О нас</a>
             <a href="login.html">Вход</a>
         </nav>
@@ -107,7 +108,54 @@
                темпе, получайте сертификаты и поддержку наставников.</p>
         </div>
     </section>
-
+        /* Преподаватели */
+        .teachers { max-width: 1100px; margin: 50px auto; padding: 0 20px; }
+        .teachers h2 { text-align: center; margin-bottom: 30px; }
+        .t-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+        .t-card {
+            background: #fff; border-radius: 12px; padding: 30px 20px;
+            text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,.08);
+            transition: transform .2s;
+        }
+        .t-card:hover { transform: translateY(-5px); }
+        .avatar {
+            width: 80px; height: 80px; border-radius: 50%;
+            background: #2b3a67; color: #6ee7b7; font-size: 30px; font-weight: bold;
+            display: flex; justify-content: center; align-items: center;
+            margin: 0 auto 15px;
+        }
+        .t-card h3 { margin-bottom: 5px; }
+        .t-card .spec { color: #666; font-size: 14px; margin-bottom: 10px; }
+        .t-card .exp { color: #2b3a67; font-size: 13px; font-weight: bold; }
+        <section class="teachers" id="teachers">
+        <h2>Наши преподаватели</h2>
+        <div class="t-cards">
+            <div class="t-card">
+                <div class="avatar">АК</div>
+                <h3>Алия Касымова</h3>
+                <div class="spec">Python-разработчик</div>
+                <div class="exp">7 лет опыта</div>
+            </div>
+            <div class="t-card">
+                <div class="avatar">ТМ</div>
+                <h3>Тимур Медетов</h3>
+                <div class="spec">Frontend-разработчик</div>
+                <div class="exp">5 лет опыта</div>
+            </div>
+            <div class="t-card">
+                <div class="avatar">АС</div>
+                <h3>Айгерим Сапарова</h3>
+                <div class="spec">Аналитик данных</div>
+                <div class="exp">6 лет опыта</div>
+            </div>
+            <div class="t-card">
+                <div class="avatar">ДО</div>
+                <h3>Данияр Омаров</h3>
+                <div class="spec">Веб-дизайнер</div>
+                <div class="exp">8 лет опыта</div>
+            </div>
+        </div>
+    </section>
     <footer id="footer">
         © 2026 EduPlatform | eduplatform@example.com
     </footer>
