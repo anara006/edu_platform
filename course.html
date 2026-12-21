@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс — EduPlatform</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f4f6fb; color: #222; }
+
+        header {
+            background: #2b3a67; color: #fff;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 40px; position: sticky; top: 0;
+        }
+        .logo { font-size: 24px; font-weight: bold; }
+        .logo span { color: #6ee7b7; }
+        nav a { color: #fff; text-decoration: none; margin-left: 20px; }
+        nav a:hover { color: #6ee7b7; }
+
+        .hero {
+            background: linear-gradient(135deg, #2b3a67, #4a5fa5);
+            color: #fff; padding: 60px 40px;
+        }
+        .hero .tag { background: #6ee7b7; color: #1b2437; padding: 4px 14px; border-radius: 15px; font-size: 13px; font-weight: bold; }
+        .hero h1 { font-size: 36px; margin: 15px 0; }
+        .hero p { max-width: 600px; color: #d5dcf0; margin-bottom: 20px; }
+        .meta { display: flex; gap: 25px; flex-wrap: wrap; font-size: 14px; color: #c3cde8; }
+
+        .container { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+        .block { background: #fff; border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+        .block h2 { color: #2b3a67; margin-bottom: 15px; font-size: 22px; }
+        .block ul { list-style: none; }
+        .block ul li { padding: 10px 0; border-bottom: 1px solid #eee; }
+        .block ul li:last-child { border-bottom: none; }
+        .lesson { display: flex; justify-content: space-between; }
+        .lesson span { color: #888; font-size: 14px; }
+
+        .buy { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; }
+        .price { font-size: 28px; font-weight: bold; color: #2b3a67; }
+        .btn {
+            background: #6ee7b7; color: #1b2437; padding: 12px 35px;
+            border-radius: 25px; text-decoration: none; font-weight: bold; border: none;
+            font-size: 16px; cursor: pointer;
+        }
+        .btn:hover { background: #34d399; }
+
+        footer { background: #1b2437; color: #aaa; text-align: center; padding: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Edu<span>Platform</span></div>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="index.html#courses">Курсы</a>
+            <a href="login.html">Вход</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="tag" id="tag"></span>
+        <h1 id="title"></h1>
+        <p id="desc"></p>
+        <div class="meta">
+            <span id="duration"></span>
+            <span id="lessons"></span>
+            <span id="students"></span>
+            <span id="rating"></span>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="block">
+            <h2>Чему вы научитесь</h2>
+            <ul id="skills"></ul>
+        </div>
+
+        <div class="block">
+            <h2>Программа курса</h2>
+            <ul id="program"></ul>
+        </div>
+
+        <div class="block buy">
+            <div class="price" id="price"></div>
+            <a href="login.html" class="btn">Записаться на курс</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 EduPlatform | eduplatform@example.com
+    </footer>
+
+    <script>
+        // Данные всех курсов
+        const courses = {
+            html: {
+                tag: "Программирование",
+                title: "Основы HTML и CSS",
+                desc: "Создавайте красивые веб-страницы с нуля. Научитесь структурировать контент и оформлять его современными стилями.",
+                duration: "⏱ Длительность: 6 недель",
+                lessons: "📚 18 уроков",
+                students: "👥 2 100+ студентов",
+                rating: "⭐ Рейтинг 4.9",
+                price: "Бесплатно",
+                skills: [
+                    "✔ Создавать структуру страницы на HTML",
+                    "✔ Стилизовать элементы с помощью CSS",
+                    "✔ Работать с flexbox и адаптивной вёрсткой",
+                    "✔ Публиковать сайт в интернете"
+                ],
+                program: [
+                    ["1. Знакомство с HTML", "40 мин"],
+                    ["2. Текст, ссылки и изображения", "50 мин"],
+                    ["3. Основы CSS: селекторы и свойства", "60 мин"],
+                    ["4. Блочная модель и отступы", "60 мин"],
+                    ["5. Flexbox", "75 мин"],
+                    ["6. Адаптивная вёрстка", "60 мин"],
+                    ["7. Итоговый проект: лендинг", "90 мин"]
+                ]
+            },
+            python: {
+                tag: "Программирование",
+                title: "Python для начинающих",
+                desc: "Освойте один из самых востребованных языков программирования с нуля. Никакого опыта не требуется.",
+                duration: "⏱ Длительность: 8 недель",
+                lessons: "📚 24 урока",
+                students: "👥 1 250+ студентов",
+                rating: "⭐ Рейтинг 4.8",
+                price: "4 990 ₽",
+                skills: [
+                    "✔ Работать с переменными и типами данных",
+                    "✔ Использовать условия, циклы и функции",
+                    "✔ Обрабатывать ошибки и работать с файлами",
+                    "✔ Писать свои первые полноценные программы"
+                ],
+                program: [
+                    ["1. Введение в Python", "45 мин"],
+                    ["2. Переменные и типы данных", "60 мин"],
+                    ["3. Условия и циклы", "75 мин"],
+                    ["4. Списки и словари", "60 мин"],
+                    ["5. Функции", "90 мин"],
+                    ["6. Работа с файлами", "60 мин"],
+                    ["7. Обработка ошибок", "45 мин"],
+                    ["8. Итоговый проект", "120 мин"]
+                ]
+            },
+            data: {
+                tag: "Аналитика",
+                title: "Анализ данных",
+                desc: "Научитесь превращать сырые данные в понятные выводы и наглядные отчёты — навык, нужный в любой сфере.",
+                duration: "⏱ Длительность: 10 недель",
+                lessons: "📚 30 уроков",
+                students: "👥 980+ студентов",
+                rating: "⭐ Рейтинг 4.7",
+                price: "6 990 ₽",
+                skills: [
+                    "✔ Обрабатывать данные в Excel и Google Таблицах",
+                    "✔ Писать запросы на SQL",
+                    "✔ Строить графики и дашборды",
+                    "✔ Делать выводы на основе данных"
+                ],
+                program: [
+                    ["1. Введение в аналитику", "40 мин"],
+                    ["2. Excel: формулы и сводные таблицы", "75 мин"],
+                    ["3. Основы SQL", "90 мин"],
+                    ["4. Визуализация данных", "60 мин"],
+                    ["5. Статистика для аналитика", "90 мин"],
+                    ["6. Итоговый проект: дашборд", "120 мин"]
+                ]
+            },
+            design: {
+                tag: "Дизайн",
+                title: "Веб-дизайн",
+                desc: "Освойте принципы визуального дизайна и научитесь создавать современные макеты сайтов в Figma.",
+                duration: "⏱ Длительность: 8 недель",
+                lessons: "📚 22 урока",
+                students: "👥 1 500+ студентов",
+                rating: "⭐ Рейтинг 4.9",
+                price: "5 490 ₽",
+                skills: [
+                    "✔ Работать с композицией, цветом и типографикой",
+                    "✔ Создавать макеты в Figma",
+                    "✔ Проектировать интерфейсы сайтов",
+                    "✔ Собирать портфолио дизайнера"
+                ],
+                program: [
+                    ["1. Основы композиции", "45 мин"],
+                    ["2. Цвет и типографика", "60 мин"],
+                    ["3. Знакомство с Figma", "75 мин"],
+                    ["4. Дизайн главной страницы", "90 мин"],
+                    ["5. Адаптивный дизайн", "60 мин"],
+                    ["6. Итоговый проект: макет сайта", "120 мин"]
+                ]
+            }
+        };
+
+        // Берём курс из адреса (?c=html) — по умолчанию python
+        const key = new URLSearchParams(location.search).get('c') || 'python';
+        const c = courses[key];
+
+        document.getElementById('tag').textContent = c.tag;
+        document.getElementById('title').textContent = c.title;
+        document.getElementById('desc').textContent = c.desc;
+        document.getElementById('duration').textContent = c.duration;
+        document.getElementById('lessons').textContent = c.lessons;
+        document.getElementById('students').textContent = c.students;
+        document.getElementById('rating').textContent = c.rating;
+        document.getElementById('price').textContent = c.price;
+        document.getElementById('skills').innerHTML = c.skills.map(s => '<li>' + s + '</li>').join('');
+        document.getElementById('program').innerHTML =
+            c.program.map(l => '<li class="lesson">' + l[0] + ' <span>' + l[1] + '</span></li>').join('');
+        document.title = c.title + ' — EduPlatform';
+    </script>
+
+</body>
+</html>
